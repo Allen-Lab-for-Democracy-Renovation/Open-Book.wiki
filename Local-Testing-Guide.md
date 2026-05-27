@@ -88,34 +88,23 @@ On Windows:
 copy .env.example .env
 ```
 
-Open the `.env` file in any text editor (Notepad, TextEdit, VS Code) and make sure it contains:
+The `.env.example` file already contains the correct default:
 
 ```
-DATABASE_URL="file:./prisma/dev.db"
-SETUP_KEY="local-testing-key"
+DATABASE_URL="file:./dev.db"
 ```
 
-You can set `SETUP_KEY` to anything you want — it is used once to create your first admin account.
+You should not need to change anything.
 
 ---
 
-## Step 5 — Set Up the Database
-
-```bash
-npx prisma migrate dev
-```
-
-This creates the database file. You will see messages as each migration is applied. When it finishes with no errors, the database is ready.
-
----
-
-## Step 6 — Start the App
+## Step 5 — Start the App
 
 ```bash
 npm run dev
 ```
 
-After a few seconds you will see:
+This command automatically sets up the database and starts the app. After a few seconds you will see:
 ```
 ▲ Next.js 16.x.x (Turbopack)
   - Local: http://localhost:3000
@@ -126,20 +115,20 @@ Open your browser and go to **http://localhost:3000**. You should see the OpenBo
 
 ---
 
-## Step 7 — Create an Admin Account
+## Step 6 — Create an Admin Account
 
 Go to:
 ```
 http://localhost:3000/admin/register
 ```
 
-Enter a name, email, password, and the `SETUP_KEY` you set in Step 4 (`local-testing-key` if you used the example above).
+Enter a name, email, and password (at least 8 characters). Click **Create Account**. You are now logged in to the admin panel.
 
-Click **Register**. You are now logged in to the admin panel.
+> This registration page is only available when no admin account exists. Once you create the first account, this page is locked.
 
 ---
 
-## Step 8 — Load Sample Data (Optional)
+## Step 7 — Load Sample Data (Optional)
 
 If you want to see the portal with realistic budget data already filled in, run:
 
@@ -155,7 +144,7 @@ This loads sample budget data from the `sample-data/` folder in the project. Aft
 
 To stop the app, go back to your terminal and press **Ctrl + C**.
 
-To start it again later, just run `npm run dev` again from the project folder. Your data will still be there — it is saved in the database file at `prisma/dev.db`.
+To start it again later, just run `npm run dev` again from the project folder. Your data will still be there — it is saved in the database file at `dev.db`.
 
 ---
 
@@ -166,10 +155,9 @@ If the OpenBook team has released updates and you want to test them locally:
 ```bash
 git pull origin main
 npm install
-npx prisma migrate dev
 ```
 
-Then restart the app with `npm run dev`.
+Then restart the app with `npm run dev`. Database migrations are applied automatically on startup.
 
 ---
 
@@ -179,7 +167,7 @@ Then restart the app with `npm run dev`.
 Run `npm install` again and retry.
 
 **Database errors after pulling updates**
-Run `npx prisma migrate dev` to apply new migrations. If errors persist, you can reset the database entirely (this deletes all local data):
+Run `npx prisma migrate deploy` to apply new migrations manually. If errors persist, you can reset the database entirely (this deletes all local data):
 ```bash
 npx prisma migrate reset
 ```

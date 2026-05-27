@@ -12,28 +12,23 @@ The staff portal is different from the public-facing budget portal (which any re
 
 ---
 
-## Step 1 — Register for an Account
+## Step 1 — Create Your Account
 
-You need to create a staff account before you can submit requests. You only do this once.
+Staff accounts are created by your town administrator. You cannot register on your own — you need an invite link.
 
-**What you need first:** An invite code from your finance office or town administrator. Ask them for it before proceeding.
+**What happens:**
+1. Your town administrator enters your email address in the admin panel and creates an invite
+2. They send you a unique invite link (via email, text, or in person)
+3. You open the link in your browser
 
-1. Open your web browser and go to your town's staff registration page:
-   ```
-   https://budget.yourtown.gov/staff/register
-   ```
-   *(Your finance office will give you the exact address.)*
+The link takes you to a registration page with your email pre-filled. Fill in:
+- Your **name**
+- Your **department** (e.g., Public Works, Fire, Police, Schools)
+- A **password** (at least 8 characters)
 
-2. Fill in:
-   - Your **name**
-   - Your **email address** (use your work email)
-   - A **password** you will remember (at least 8 characters)
-   - The **invite code** provided by your finance office
-   - Your **department** (e.g., Public Works, Fire, Police, Schools)
+Click **Create Account**. You will be taken to your staff dashboard.
 
-3. Click **Register**.
-
-You will be taken to your staff dashboard. Bookmark this page or save the address for next time.
+> Each invite link works only once. If you have trouble with your link, ask your administrator for a new one.
 
 ---
 
@@ -45,9 +40,9 @@ After your account is set up, log in at:
 https://budget.yourtown.gov/staff/login
 ```
 
-Enter your email address and password and click **Log In**.
+Enter your email address and password and click **Sign In**.
 
-If you forget your password, contact your finance office — they can help reset your access.
+If you forget your password, contact your finance office — they can generate a password reset link for you.
 
 ---
 
@@ -91,8 +86,6 @@ Example: `Replacement of Engine 1 (2003 Pierce Pumper)` or `HVAC Replacement —
 **Description** *(optional)*
 A more detailed explanation of the request. Describe what exactly is being purchased or done, and any relevant specifications or background.
 
-Example: *"Engine 1 has 220,000 miles and has required repeated repairs over the past three years. The replacement unit is a Pierce Enforcer with a 1,500 GPM pump rated for Class A service."*
-
 ---
 
 **Amount ($)** *(required)*
@@ -111,8 +104,6 @@ If you are not sure, leave this blank and the finance office can determine the s
 
 **Justification** *(optional)*
 Explain why this expenditure is necessary. What problem does it solve? What happens if it is not approved? What is the risk of deferring it?
-
-Example: *"HVAC units are original to the 1998 construction. Two units failed last winter requiring emergency repairs at a combined cost of $18,000. Continued operation risks building closure during heating season."*
 
 ---
 
@@ -160,10 +151,10 @@ You can submit requests under any department name you type in. However, you shou
 OpenBook tracks the approval, but the actual budget process (Town Meeting vote, appropriation, etc.) happens through your town's normal procedures. An approved status in OpenBook means the finance office has reviewed and accepted it for consideration — it does not automatically appropriate funds.
 
 **I forgot my password. What do I do?**
-Contact your finance office. They can help reset your staff account.
+Contact your finance office or town administrator. They can generate a password reset link for you from the admin panel.
 
-**The portal says my invite code is invalid.**
-Invite codes can expire or be single-use. Ask your finance office for a current invite code.
+**My invite link isn't working.**
+Invite links are single-use. If you already used it or if it was replaced by a new one, ask your administrator to create a fresh invite.
 
 **I don't see a staff portal link on the main website.**
-The staff portal address is separate from the public budget portal. Your finance office will give you the direct link. It is typically at `https://budget.yourtown.gov/staff/login`.
+The staff portal address is separate from the public budget portal. Your administrator or finance office will give you the direct link. It is typically at `https://budget.yourtown.gov/staff/login`.

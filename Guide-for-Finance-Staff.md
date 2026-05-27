@@ -26,7 +26,8 @@ After logging in, you will see a navigation bar at the top of the page with thes
 | **Tooltips** | Add plain-language explanations for budget categories and line items |
 | **Links** | Add links to external resources (meeting minutes, reports, etc.) |
 | **PDFs** | Upload PDF documents residents can download |
-| **Questions** | View questions residents have submitted through the portal |
+| **FAQs** | Manage frequently asked questions displayed on the portal |
+| **Users** | Invite and manage staff members who can submit capital requests |
 | **Requests** | Review capital expenditure requests submitted by department staff |
 | **Transfer** | Hand admin access to a new person |
 | **Preview** | Open your public portal in a new tab to see what residents see |
@@ -219,13 +220,42 @@ To delete a PDF, click **Delete** next to it. This permanently removes the file.
 
 ---
 
+## Step 8 — Manage Staff Users (Optional)
+
+Go to the **Users** tab.
+
+This is where you manage staff members who can log in to the staff portal to submit capital expenditure requests. Staff members cannot create their own accounts — you must invite them.
+
+### Inviting a Staff Member
+
+1. Enter the staff member's email address in the invite field
+2. Click **Create Invite**
+3. A unique invite link is generated and copied to your clipboard automatically
+4. Send that link to the staff member however you prefer — email, text, or in person
+
+When the staff member opens the link, they will see a form pre-filled with their email address. They enter their name, department, and a password to complete their registration.
+
+### Allowed Email Domains
+
+You can optionally restrict which email domains are allowed. Click **Edit** next to "Allowed Email Domains" and enter one or more domains (e.g., `yourtown.gov`). Only email addresses with matching domains can be invited.
+
+### Managing Active Staff
+
+The table at the bottom of the Users tab shows all active staff members with their name, email, department, and date added.
+
+For each staff member, you can:
+- **Reset Password** — generates a one-time link that the staff member uses to set a new password. Copy the link and send it to them.
+- **Remove** — permanently deletes the staff member's account.
+
+---
+
 ## Responding to Resident Questions
 
-Go to the **Questions** tab.
+Go to the **FAQs** tab.
 
-This tab shows questions that were previously submitted through the portal. New questions from residents are now directed to your contact email directly (the email you set in Settings), so you will receive them in your inbox like any other email.
+This tab lets you manage frequently asked questions that appear on your portal's FAQ page. You can add questions and answers that residents commonly ask, making the information available to everyone.
 
-The Questions tab is useful for reviewing older submissions. You can filter by status (New, Read, Replied), mark questions as read, and delete spam or off-topic messages.
+Residents can also reach your office directly using the contact email you set in Settings.
 
 ---
 
