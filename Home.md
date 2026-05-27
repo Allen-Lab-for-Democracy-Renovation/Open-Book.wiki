@@ -34,13 +34,6 @@ How to set up your staff account using an invite link, submit capital expenditur
 
 ---
 
-### I want to test OpenBook on my own computer before deploying
-→ [Local Testing Guide](Local-Testing-Guide)
-
-Optional guide for IT staff or developers who want to run OpenBook locally before committing to a live server.
-
----
-
 ## About OpenBook
 
 OpenBook is maintained by the Allen Lab for Democracy Renovation. The source code is available at [github.com/Allen-Lab-for-Democracy-Renovation/Open-Book](https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book).
