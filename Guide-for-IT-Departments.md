@@ -25,7 +25,7 @@ That's it. Vercel builds the app and gives you a live URL like `openbook-abc123.
 
 ### A3. Set up your domain
 
-Right now your portal is at a Vercel URL like `openbook-abc123.vercel.app`. This step connects a real address like `budget.yourtown.gov` so residents (and your town manager) see something recognizable. You need to do two things: tell Vercel what address to expect, and tell the internet where that address leads.
+Right now your portal is at a Vercel URL like `openbook-abc123.vercel.app`. This step connects a real non-vercel address like `budget.yourtown.gov` so residents (and your town manager) see something recognizable.
 
 **First, add the domain in Vercel:**
 
@@ -39,7 +39,7 @@ Go to wherever your town manages DNS records and add a new record:
 |-------|---------------|
 | **Type** | `CNAME` |
 | **Name** (or Host) | Just the subdomain part — e.g., `budget` (not the full `budget.yourtown.gov`) |
-| **Value** (or Points to) | `cname.vercel-dns.com` — this is the exact value to use, not a placeholder |
+| **Value** (or Points to) | `cname.vercel-dns.com` — this is the exact value to use |
 
 This record tells browsers that `budget.yourtown.gov` should be served by Vercel. Once the DNS record is live (usually a few minutes), Vercel detects it and issues an HTTPS certificate automatically — no action needed on your end for that part.
 
