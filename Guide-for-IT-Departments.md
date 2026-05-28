@@ -25,11 +25,23 @@ That's it. Vercel builds the app and gives you a live URL like `openbook-abc123.
 
 ### A3. Set up your domain
 
-You probably want a real address like `budget.yourtown.gov` instead of the Vercel URL. The Vercel URL works immediately in the meantime.
+Right now your portal is at a Vercel URL like `openbook-abc123.vercel.app`. This step connects a real address like `budget.yourtown.gov` so residents (and your town manager) see something recognizable. You need to do two things: tell Vercel what address to expect, and tell the internet where that address leads.
 
-1. In your DNS provider, add a **CNAME record**: `budget` → `cname.vercel-dns.com`
-2. In Vercel, go to **Settings → Domains → Add Domain** and enter your subdomain
-3. Vercel provisions an SSL certificate automatically
+**First, add the domain in Vercel:**
+
+In your Vercel project, go to **Settings → Domains → Add Domain**. Type the full address you want residents to use (e.g., `budget.yourtown.gov`) and click **Add**.
+
+**Then, create a DNS record so the address points to Vercel:**
+
+Go to wherever your town manages DNS records and add a new record:
+
+| Field | What to enter |
+|-------|---------------|
+| **Type** | `CNAME` |
+| **Name** (or Host) | Just the subdomain part — e.g., `budget` (not the full `budget.yourtown.gov`) |
+| **Value** (or Points to) | `cname.vercel-dns.com` — this is the exact value to use, not a placeholder |
+
+This record tells browsers that `budget.yourtown.gov` should be served by Vercel. Once the DNS record is live (usually a few minutes), Vercel detects it and issues an HTTPS certificate automatically — no action needed on your end for that part.
 
 If your town doesn't manage its own DNS (e.g., CivicPlus or Granicus manages your website), ask your website vendor to create the CNAME record for you.
 
