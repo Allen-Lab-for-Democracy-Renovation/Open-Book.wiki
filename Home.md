@@ -1,29 +1,45 @@
 # OpenBook Wiki
 
-OpenBook is a free, open-source budget transparency portal for municipalities. These guides cover setup and daily use.
+Welcome to the OpenBook documentation. OpenBook is a free, open-source budget transparency portal for municipalities. This wiki contains step-by-step guides for everyone involved in setting up and using OpenBook.
+
+![The public portal, showing the banner, headline figures, and sections for expenses, revenues, and capital](https://raw.githubusercontent.com/Allen-Lab-for-Democracy-Renovation/Open-Book/main/docs/screenshots/portal-overview.png)
 
 ---
 
-## Guides
+## Choose Your Guide
 
-### I'm a Town Manager or Finance Director
+### I am a Town Manager, Finance Director, or Select Board Member
 → [Guide for Town Managers](Guide-for-Town-Managers)
 
-How to use the admin panel: uploading budget data, customizing your portal, adding tooltips, managing staff, and reviewing capital requests.
+Learn what OpenBook is, what it costs, what your team needs to do, and how to get started — no technical knowledge required.
 
 ---
 
-### I'm an IT staff member setting up the hosting
+### I am an IT staff member setting up the hosting
 → [Guide for IT Departments](Guide-for-IT-Departments)
 
-Step-by-step deployment — either through Vercel (recommended) or on your own server. Covers database setup, domain configuration, and handoff.
+Step-by-step instructions for deploying OpenBook to a server or cloud hosting platform, setting up the database, connecting a domain, and handing off to finance staff.
 
 ---
 
-### I'm a department head submitting capital requests
+### I am finance or admin staff managing the portal day-to-day
+→ [Guide for Finance Staff](Guide-for-Finance-Staff)
+
+How to use the admin panel: uploading budget data, adding tooltips and explanations, managing documents and links, and reviewing resident questions and capital requests.
+
+---
+
+### I am a department head or town employee submitting capital requests
 → [Guide for Department Staff](Guide-for-Department-Staff)
 
-How to set up your staff account using an invite link, submit capital expenditure requests, and track their status.
+How to register for the staff portal, submit capital expenditure requests, and track their status.
+
+---
+
+### I want to test OpenBook on my own computer before deploying
+→ [Local Testing Guide](Local-Testing-Guide)
+
+Optional guide for IT staff or developers who want to run OpenBook locally before committing to a live server.
 
 ---
 

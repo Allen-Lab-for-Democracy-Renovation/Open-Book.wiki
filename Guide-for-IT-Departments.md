@@ -1,145 +1,157 @@
 # OpenBook Guide for IT Departments
 
-This guide is for the person setting up OpenBook for their town. You should be comfortable with a command line. Setup takes a few hours.
-
-OpenBook is a Node.js web app with a Postgres database. Your job is to get the app running, connect it to Postgres, point a web address at it, and hand the login to your town manager.
+This guide is for the person setting up and hosting OpenBook for their town. You should be comfortable with a command line, but you do not need to know how to write code. Setup takes a few hours the first time.
 
 ---
 
-## What You Need
+## Overview of What You Are Setting Up
 
-- Node.js 20 LTS or later
-- npm 9+
-- A Postgres database connection string
+OpenBook is a web application built with **Next.js** (a standard Node.js web framework). It stores data in a **Postgres database** — you'll need a Postgres connection string from a managed provider (Vercel Storage, Neon, or Supabase all have free tiers) or a Postgres server you run yourself. There is no local database file to manage. Your job is to:
 
-For testing, a free Postgres database from Vercel Storage, Neon, or Supabase is enough.
+1. Get a Postgres database and the code running on a server
+2. Point a web address at it
+3. Create the first admin account
+4. Hand the login to your finance staff
 
-If your database provider gives you both a pooled connection string and a direct connection string, use:
-
-| Variable | Value |
-|----------|-------|
-| `DATABASE_URL` | Pooled/runtime Postgres connection string |
-| `DIRECT_URL` | Direct Postgres connection string, if available |
+After that, finance staff manage everything through a browser-based admin panel. You should not need to be involved in day-to-day operations.
 
 ---
 
-## Path A — Deploy with Vercel
+## Requirements
 
-Use this if you want Vercel to handle hosting, builds, HTTPS, and custom domains.
-
-### A1. Fork the repository
-
-Go to [github.com/Allen-Lab-for-Democracy-Renovation/Open-Book](https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book) and click **Fork** to copy it to your town's GitHub account or your own account.
-
-### A2. Create a Postgres database
-
-Create a Postgres database through Vercel Storage, Neon, Supabase, or another managed Postgres provider.
-
-Copy the Postgres connection string. It usually starts with `postgresql://`.
-
-### A3. Connect to Vercel
-
-1. Create a free account at [vercel.com](https://vercel.com).
-2. Click **Add New Project** and import your forked repository.
-3. Vercel detects it as a Next.js project automatically.
-4. Before deploying, add environment variables:
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `DATABASE_URL` | Yes | Postgres connection string used by the running app |
-| `DIRECT_URL` | No | Direct Postgres connection string for migrations when using pooled databases |
-
-5. Click **Deploy**.
-
-Vercel builds the app, applies database migrations, and gives you a live URL like `openbook-abc123.vercel.app`.
-
-### A4. Set up your domain
-
-Right now your portal is at a Vercel URL like `openbook-abc123.vercel.app`. This step connects a real non-Vercel address like `budget.yourtown.gov` so residents and your town manager see something recognizable.
-
-**First, add the domain in Vercel:**
-
-In your Vercel project, go to **Settings → Domains → Add Domain**. Type the full address you want residents to use, such as `budget.yourtown.gov`, and click **Add**.
-
-**Then, create a DNS record so the address points to Vercel:**
-
-Go to wherever your town manages DNS records and add a new record:
-
-| Field | What to enter |
-|-------|---------------|
-| **Type** | `CNAME` |
-| **Name** or **Host** | Just the subdomain part, such as `budget` |
-| **Value** or **Points to** | `cname.vercel-dns.com` |
-
-Once the DNS record is live, Vercel detects it and issues an HTTPS certificate automatically.
-
-If your town does not manage its own DNS, ask your website vendor to create the CNAME record for you.
-
-> **Tip:** Municipal governments can register `.gov` domains for free at [get.gov](https://get.gov).
-
-### A5. Create the admin account
-
-Go to `https://your-domain/admin/register`. Enter a name, email, and password. Click **Create Account**.
-
-This page locks after the first account is created. Hand the login credentials to your town manager.
-
-### A6. Applying updates
-
-If you forked the repository, pull updates from the upstream repo and push to your fork. Vercel redeploys automatically.
+- **Node.js 18 or higher** (Node 20 LTS recommended) — [nodejs.org](https://nodejs.org)
+- **npm 9 or higher** (comes bundled with Node.js)
+- A server or hosting account that can run Node.js applications
+- A domain name or subdomain pointed at your server
+- A **Postgres database connection string** — see Step 1 below
 
 ---
 
-## Path B — Self-Hosted Server
+## Step 1 — Choose a Hosting Approach
 
-Use this if your town has a Linux or Windows server that can run Node.js 20+ and can connect to Postgres.
+Pick whichever of these matches your situation.
 
-### B1. Install Node.js
+### Option A: Use Your Town's Existing Server Infrastructure
 
-Install Node.js 20 LTS from [nodejs.org](https://nodejs.org). Verify with:
+If your town already has a Linux or Windows Server that you manage, and it can run Node.js 18+, you can host OpenBook there.
 
-```bash
-node --version
-npm --version
-```
+- On **Linux (Ubuntu/Debian):** Install Node.js using `nvm` or the official NodeSource package. Use `pm2` to keep the app running as a background process.
+- On **Windows Server:** Install Node.js from [nodejs.org](https://nodejs.org). Use **PM2 for Windows** or **NSSM** to run it as a Windows service.
+- Use your existing reverse proxy (nginx, IIS, Apache) to forward traffic from port 80/443 to the app (which runs on port 3000 by default).
 
-### B2. Create or choose a Postgres database
+> **Note:** If your town's main website runs on a managed platform like CivicPlus or Granicus, you cannot add OpenBook as a subfolder of that site. Host it separately and use a subdomain (e.g., `budget.yourtown.gov`) pointed at your server.
 
-Create a Postgres database on your server or through a managed provider such as Neon or Supabase.
+### Option B: Railway (Recommended for Simplicity)
 
-Copy the connection string. It usually starts with `postgresql://`.
+[Railway](https://railway.app) is a cloud hosting platform that runs Node.js apps with minimal configuration. It has a SOC 2 Type I certification and is appropriate for this use case. Cost is approximately $5–$20/month.
 
-### B3. Get the code
+### Option C: Render
+
+[Render](https://render.com) is similar to Railway and has a SOC 2 Type II certification. Also approximately $7–$25/month.
+
+The remaining steps in this guide cover all three options, with notes for each where they differ.
+
+---
+
+## Step 2 — Get the Code
+
+### If hosting on your own server:
+
+Download or clone the repository to your server:
 
 ```bash
 git clone https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book.git
 cd Open-Book
 ```
 
-### B4. Configure environment variables
+If you do not have `git` installed, you can download a ZIP from the GitHub page (click the green **Code** button → **Download ZIP**), upload it to your server, and unzip it.
 
-```bash
-cp .env.example .env.local
-```
+### If using Railway or Render:
 
-Edit `.env.local` and set:
+You will connect these services directly to the GitHub repository. You do not need to download anything yourself. Skip to Step 4.
 
-```bash
-DATABASE_URL="postgresql://user:password@host:5432/openbook?sslmode=require"
-DIRECT_URL="postgresql://user:password@host:5432/openbook?sslmode=require"
-```
+---
 
-If your provider only gives one connection string, set `DATABASE_URL` and leave `DIRECT_URL` unset.
+## Step 3 — Install Dependencies (Own Server Only)
 
-### B5. Install and build
+In your project folder, run:
 
 ```bash
 npm install
-npm run build
 ```
 
-The build step applies database migrations to the configured Postgres database.
+This downloads all the packages OpenBook needs. It may take a minute or two.
 
-### B6. Start the app
+---
+
+## Step 4 — Provision Postgres and Create the Environment File
+
+OpenBook needs a Postgres database connection string. If you don't already have a Postgres database, create a free one through [Vercel Storage](https://vercel.com/storage), [Neon](https://neon.tech), or [Supabase](https://supabase.com) — any of these take a few minutes and give you a connection string that starts with `postgresql://`. You can also point OpenBook at a Postgres server you run yourself.
+
+Configuration is stored in a file called `.env`.
+
+### On your own server:
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` in a text editor and set it to:
+
+```
+DATABASE_URL="postgresql://user:password@host:5432/openbook?sslmode=require"
+```
+
+- `DATABASE_URL` is the Postgres connection string from your database provider.
+- If your provider gives you both a **pooled** and a **direct** connection string (common with Neon and Supabase), use the pooled string for `DATABASE_URL` and add the direct string as `DIRECT_URL` — this is used for running migrations.
+
+### On Railway or Render:
+
+You will enter these as **environment variables** in the hosting platform's dashboard (no `.env` file needed). Railway and Render can both provision a Postgres add-on directly, or you can use an external provider as above. In your project settings, look for a "Variables" or "Environment" section and add:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | your Postgres connection string |
+| `DIRECT_URL` | (optional) direct connection string, if your provider gives you a separate pooled/direct pair |
+
+---
+
+## Step 5 — About Data Persistence
+
+Because OpenBook's data lives in your external Postgres database rather than a file on disk, there is no persistent volume or disk to configure on Railway, Render, or any other platform. Your data survives restarts and redeploys automatically as long as your `DATABASE_URL` keeps pointing at the same Postgres database. Back up your data using your Postgres provider's backup tools (Vercel Storage, Neon, and Supabase all offer automatic backups on paid tiers).
+
+---
+
+## Step 6 — Set Up the Database Tables
+
+OpenBook uses a tool called Prisma to create all the tables it needs inside your Postgres database. You don't need to run this manually — it's already wired into OpenBook's `build` and `dev` commands (`npm run build` and `npm run dev` both apply any pending migrations automatically before starting). You only need to make sure `DATABASE_URL` (and `DIRECT_URL`, if you have one) is set correctly in your `.env` file or hosting platform's environment variables before you start the app.
+
+### On Railway or Render:
+
+No extra build command is needed — the default `npm install && npm run build` (or whatever your platform uses by default) already applies migrations as part of `npm run build`.
+
+---
+
+## Step 7 — Start the Application
+
+### On your own server (development/testing):
+
+```bash
+npm run dev
+```
+
+This starts the app on port 3000. Visit `http://your-server-ip:3000` to confirm it is working.
+
+### On your own server (production):
+
+For a production server, build and start the optimized version:
+
+```bash
+npm run build
+npm start
+```
+
+To keep it running permanently, use `pm2`:
 
 ```bash
 npm install -g pm2
@@ -148,19 +160,42 @@ pm2 save
 pm2 startup
 ```
 
-The app runs on port 3000. Verify at `http://your-server-ip:3000`.
+### On Railway or Render:
 
-### B7. Set up your domain
+The platform starts the app automatically after each deploy. Railway uses the `start` script from `package.json` by default. Render should be configured with:
+- **Build Command:** `npm install && npm run build` (migrations apply automatically as part of `npm run build`)
+- **Start Command:** `npm start`
 
-Create a subdomain like `budget.yourtown.gov`:
+---
 
-1. In your DNS provider, add an **A record** pointing to your server's IP.
-2. Set up a reverse proxy, such as nginx, to forward port 80/443 to port 3000.
-3. Use Certbot for a free SSL certificate.
+## Step 8 — Set Up the Domain or Subdomain
 
-If your website is managed by CivicPlus, Granicus, Revize, or another vendor, ask them to create the DNS record for you.
+You want residents to reach the portal at a real web address, not a raw IP or a platform-generated URL.
 
-> **Tip:** Municipal governments can register `.gov` domains for free at [get.gov](https://get.gov).
+**Recommended approach:** Create a subdomain on your town's existing domain, such as `budget.yourtown.gov`. This is a DNS change — it does not involve your CivicPlus or other website vendor.
+
+### To create the subdomain:
+
+1. Log into wherever your town manages its DNS records (usually your domain registrar, or your IT vendor if they manage DNS for you).
+2. Add a new **CNAME record**:
+   - **Name/Host:** `budget` (or whatever subdomain you want)
+   - **Points to / Value:** the address provided by your hosting platform
+     - Railway gives you a URL like `openbook-production.up.railway.app`
+     - Render gives you a URL like `openbook.onrender.com`
+     - For your own server: create an **A record** pointing to your server's IP address
+3. Save the record. DNS changes can take 10–60 minutes to propagate.
+
+### On Railway or Render:
+
+After setting up DNS, add your custom domain in the platform:
+- **Railway:** Settings → Domains → Custom Domain → enter your subdomain
+- **Render:** Settings → Custom Domains → Add Custom Domain
+
+Both platforms will provide an SSL certificate automatically (HTTPS). No additional configuration needed.
+
+### On your own server:
+
+Set up a reverse proxy to forward requests to port 3000. With **nginx**, a minimal configuration looks like:
 
 ```nginx
 server {
@@ -176,17 +211,73 @@ server {
 }
 ```
 
+For HTTPS, use **Certbot** (free) to get an SSL certificate:
+
 ```bash
 sudo certbot --nginx -d budget.yourtown.gov
 ```
 
-### B8. Create the admin account
+---
 
-Go to `https://budget.yourtown.gov/admin/register`. Enter a name, email, and password. Click **Create Account**.
+## Step 9 — Create the First Admin Account
 
-This page locks after the first account is created. Hand the login credentials to your town manager.
+Once the app is running and the domain is live, go to:
 
-### B9. Applying updates
+```
+https://budget.yourtown.gov/admin/register
+```
+
+Fill in:
+- A name for the admin account (e.g., "Finance Department")
+- An email address for the account
+- A password (at least 8 characters)
+
+Click **Create Account**. You'll be signed in immediately and shown a confirmation screen with a link to continue to town setup. OpenBook also sends a verification email to the address you registered with — click the link in that email to verify it.
+
+> **The first person to register automatically becomes the administrator.** After that, this page is locked — nobody else can register a new admin account unless an existing admin is signed in and creates one for them. This is intentional: it's what prevents a stranger from quietly creating their own admin account on your live portal.
+
+---
+
+## Step 10 — Hand Off to Finance Staff
+
+Give your finance staff:
+- The URL for the public portal: `https://budget.yourtown.gov`
+- The URL for the admin panel: `https://budget.yourtown.gov/admin/login`
+- The email and password for the admin account
+
+Point them to the **Finance Staff Guide** in this wiki. Your involvement from this point forward should be minimal — only needed if the app stops running or you need to apply code updates.
+
+---
+
+## Applying Code Updates
+
+OpenBook is developed continuously, and fixes reach your portal only when you update your copy of the code. Plan to do this once or twice a year, and whenever you hear that a bug affecting you has been fixed.
+
+### If you forked the repository to your town's GitHub account
+
+A fork does **not** update itself. Your hosting platform redeploys when *your fork* changes, and your fork only changes when you sync it.
+
+The simplest way, no command line needed:
+
+1. Open your fork on GitHub
+2. If it is behind, a banner reads *"This branch is N commits behind Allen-Lab-for-Democracy-Renovation:main"*
+3. Click **Sync fork**, then **Update branch**
+
+That commit lands on your fork, and Vercel, Railway, or Render redeploys automatically within a few minutes. Watch the deployment finish before telling staff it is done.
+
+The command-line equivalent, if you cloned your fork locally:
+
+```bash
+git remote add upstream https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book.git
+git fetch upstream
+git checkout main
+git merge upstream/main
+git push origin main
+```
+
+You only need the `git remote add` line the first time.
+
+### If you cloned the project directly onto your own server
 
 ```bash
 git pull origin main
@@ -195,46 +286,28 @@ npm run build
 pm2 restart openbook
 ```
 
-Database migrations run during the build.
+`npm run build` applies any new database migrations automatically — there is no separate Prisma command to run.
+
+### What updating does not touch
+
+Everything your town has entered — budget data, tooltips, documents, settings, accounts — lives in your Postgres database, not in the code. Updating the code never touches it. New database migrations run automatically during the build and are designed to preserve existing data.
+
+### If you have changed the code yourself
+
+If you edited the code (for example, to change wording or styling), syncing may report a merge conflict where your edits and the project's overlap. Resolve the conflict as you would in any Git repository. Keeping local changes small and in as few files as possible makes this much easier a year later.
 
 ---
 
-## After Setup
+## Troubleshooting
 
-### Hand off to your town manager
+**The app crashes on startup with a database error:**
+Confirm `DATABASE_URL` (and `DIRECT_URL`, if used) is set correctly and the database is reachable, then restart — `npm run build`/`npm run dev` apply any pending migrations automatically on startup.
 
-Give them:
+**"0 rows after uploading" in the admin panel:**
+This is a data issue, not a hosting issue. Point your finance staff to the upload troubleshooting section of their guide.
 
-- The portal URL, such as `https://budget.yourtown.gov`
-- The admin login URL, such as `https://budget.yourtown.gov/admin/login`
-- The admin email and password
+**The site is slow or timing out:**
+Check that `DATABASE_URL` points at a healthy, reachable Postgres database. A misconfigured or unreachable database causes the app to fail silently on some platforms.
 
-Point them to the **[Guide for Town Managers](Guide-for-Town-Managers)**. Your involvement from here is minimal unless the server goes down, the database needs maintenance, DNS changes, or code updates need to be applied.
-
-### Staff user management
-
-If your town uses the capital request feature, the admin can invite department staff from the **Users** tab. Staff get a single-use invite link, click it, and create their account. The admin can also restrict invites to specific email domains, such as `yourtown.gov`, and generate password reset links.
-
-### Backups
-
-Back up the Postgres database using your database provider's backup tools. For testing databases, enable scheduled backups if the provider supports them.
-
-### Security
-
-- Passwords hashed with scrypt, never stored in plaintext
-- HTTP-only session cookies, 7-day expiry
-- Staff registration requires a single-use admin-issued invite token
-- Run the app behind HTTPS
-- Restrict staff invites to your town's email domain when possible
-
-### Troubleshooting
-
-**Stuck creating the first admin account:** confirm `DATABASE_URL` is set in the deployment environment, redeploy or restart the app, and check the build/runtime logs for migration or database connection errors.
-
-**Migration errors with Neon, Supabase, or another pooled database:** set `DIRECT_URL` using the provider's direct connection string, then redeploy or rerun `npm run build`.
-
-**No tables exist in the database:** run `npx prisma migrate deploy` with `DATABASE_URL` set, or redeploy after adding environment variables.
-
-**Staff member can't log in:** Check the **Users** tab. Create a new invite or click **Reset Password**.
-
-**Transfer admin access:** Done from the admin panel's **Transfer** tab.
+**Need to transfer admin access to a new person:**
+The finance staff can do this themselves from the admin panel under the **Transfer** tab — no IT involvement needed.

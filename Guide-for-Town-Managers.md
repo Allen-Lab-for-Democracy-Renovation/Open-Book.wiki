@@ -1,141 +1,130 @@
 # OpenBook Guide for Town Managers
 
-This guide is for the person managing OpenBook day-to-day — typically the Town Manager, Town Administrator, or Finance Director. Everything is done through a web browser. No technical knowledge required.
+This guide is written for Town Managers, Town Administrators, Finance Directors, and Select Board members who are considering or overseeing the adoption of OpenBook. You do not need any technical knowledge to read this guide.
 
 ---
 
 ## What Is OpenBook?
 
-OpenBook is a free, open-source tool that gives your town a public website where residents can explore the budget in plain language. It turns your existing spreadsheet data into an interactive portal with charts, searchable tables, and plain-language explanations.
+OpenBook is a free, open-source tool that gives your municipality a public website where residents can explore the budget in plain language. Instead of handing residents a dense PDF spreadsheet, OpenBook turns the budget data you already produce into an interactive portal with charts, searchable tables, and plain-language explanations.
 
-**The software is free.** The only cost is web hosting — free on Vercel, or $5–$20/month on other platforms. See the [IT Department Guide](Guide-for-IT-Departments) for setup.
+![The public portal, showing the banner, headline figures, and sections for expenses, revenues, and capital](https://raw.githubusercontent.com/Allen-Lab-for-Democracy-Renovation/Open-Book/main/docs/screenshots/portal-overview.png)
 
----
+Residents can:
+- See a visual overview of town spending and revenues with charts and summaries
+- Browse expenses broken down by department and function
+- See where the town's money comes from (property taxes, state aid, fees, etc.)
+- Explore capital projects and their funding sources
+- Download budget data as a spreadsheet
+- Print a complete budget book
+- See reserve and stabilization fund balances over time
+- Access supporting documents and links your office provides
+- Send questions directly to your finance office
 
-## Getting Started
+Every page is built for someone who has never read a municipal budget. Spending opens with the big picture and lets residents drill down as far as individual line items:
 
-Your IT contact will give you:
-- The admin panel URL (e.g., `https://budget.yourtown.gov/admin/login`)
-- An email and password to log in
-
----
-
-## What You'll See
-
-After logging in, the admin panel has these tabs:
-
-| Tab | What It Does |
-|---|---|
-| **Settings** | Town name, colors, logo, contact info |
-| **Upload** | Add budget data from a spreadsheet |
-| **Data** | View, replace, or delete uploaded files |
-| **Tooltips** | Plain-language explanations for budget items |
-| **Links** | External links (meeting minutes, reports) |
-| **PDFs** | Uploadable documents for residents |
-| **FAQs** | Frequently asked questions on the portal |
-| **Users** | Invite and manage department staff |
-| **Requests** | Review capital expenditure requests |
-| **Transfer** | Hand admin access to a new person |
-| **Preview** | See what residents see |
-
-Work through these in order the first time.
+![The public expenses page, with summary figures, a pie chart, a multi-year trend, and a searchable table](https://raw.githubusercontent.com/Allen-Lab-for-Democracy-Renovation/Open-Book/main/docs/screenshots/portal-expenses.png)
 
 ---
 
-## 1. Configure Settings
+## What Does It Cost?
 
-Set your town name, URL slug, brand color, logo, contact email, and a short description. Click **Save Settings**.
+**The software itself is free.** OpenBook is open-source, meaning there is no license fee.
 
-The URL slug becomes your portal address (e.g., `budget.yourtown.gov/sutton`). Use lowercase letters and dashes only.
+The only potential cost is **web hosting** — the server that keeps the portal running on the internet. Depending on how your town handles this:
 
----
-
-## 2. Upload Budget Data
-
-Go to **Upload**. You'll do this once per fiscal year. OpenBook accepts CSV and Excel files up to 10 MB.
-
-**Three steps per upload:**
-
-1. **Pick a category** — Expenses, Revenues, Capital Projects, or Reserves
-2. **Drop in your file** — you'll see a row/column preview
-3. **Map your columns** — OpenBook auto-detects common headers. Confirm or correct each mapping. For dollar amount columns, set the fiscal year and whether it's Budget or Actual
-
-Required fields:
-
-| Category | Required |
-|---|---|
-| Expenses | Function Area + at least one Budget amount |
-| Revenues | Category + at least one Budget amount |
-| Capital Projects | Department, Purpose, Funding Source + amount |
-| Reserves | None required (stored, not yet displayed) |
-
-Click **Confirm & Save Data** when ready. Upload each category as a separate file.
+- **If your IT department hosts it on existing town infrastructure:** Likely no additional cost.
+- **If you use a cloud hosting service like Railway or Render:** Approximately $5–$20 per month, well within the Chapter 30B threshold that triggers formal procurement.
+- **If you use a `.gov` domain:** Free through the federal [get.gov](https://get.gov) program, which is available to municipal governments.
 
 ---
 
-## 3. Check Your Data
+## What Does My Team Need to Do?
 
-The **Data** tab lists all uploads. You can replace or delete individual files, or wipe everything to start fresh.
+There are three people (or roles) involved in getting OpenBook running. Each one does their part once, and then mostly stays out of the way.
 
-Deleting an upload removes that data from the public portal immediately.
+### Role 1: Your IT Contact (One-Time Setup — A Few Hours)
 
----
+Your town's IT person, or a technical volunteer, sets up the hosting and gets the portal running for the first time. This is a one-time task. Once it's done, they hand you a web address and a login, and their work is largely complete.
 
-## 4. Preview
+What IT does:
+- Installs and configures OpenBook on a server or cloud hosting service
+- Connects it to your town's web address (e.g., `budget.yourtown.gov`)
+- Sets up the database where budget data is stored
+- Creates the first admin account and hands the login to your finance office
 
-Click **Preview** to see your portal as residents will see it. Check charts, numbers, branding, and that data shows for each category.
+**They do not need to be involved in day-to-day operations.**
 
----
+They should, however, plan to pull in OpenBook updates once or twice a year. Your portal runs from your own copy of the software, so improvements and fixes made to the project do not reach your site until someone updates that copy. The IT guide explains how; it takes a few minutes.
 
-## 5. Add Tooltips (Recommended)
+### Role 2: Finance Office / Budget Staff (Ongoing — A Few Hours Per Year)
 
-Tooltips are short explanations that appear when residents hover over budget items. A `?` icon marks items with tooltips.
+The person in your finance office who manages the budget data logs into the OpenBook admin panel from any web browser and:
+- Uploads the budget spreadsheet each fiscal year
+- Adds plain-language explanations for budget categories
+- Adds the documents residents might want (adopted budget, meeting minutes, audit reports) — either as links to files already on your website, or uploaded to OpenBook directly
+- Responds to questions residents submit through the portal
 
-- **Category explainers** — one or two sentences for broad groupings like "Public Safety"
-- **Line item hover text** — explanations for individual rows like "Cherry Sheet Assessments"
+This does not require any technical knowledge. It is a web form, similar to updating a website.
 
-Keep them short. One or two sentences is ideal.
+### Role 3: Department Heads / Staff (Optional — As Needed)
 
----
+If you choose to use OpenBook's capital request feature, department heads can log in through a separate staff portal and submit capital expenditure requests directly. The finance office reviews and approves or denies them from the admin panel.
 
-## 6. Add Links and PDFs (Optional)
-
-- **Links tab** — point residents to external resources (town meeting warrants, audit reports, press releases)
-- **PDFs tab** — upload documents residents can download (adopted budget, annual reports, fee schedules)
-
----
-
-## 7. Manage Staff Users (Optional)
-
-If your town uses the capital request feature, invite department staff from the **Users** tab:
-
-1. Enter a staff member's email → click **Create Invite**
-2. A single-use invite link is copied to your clipboard
-3. Send it to the staff member however you prefer
-
-You can restrict invites to specific email domains (e.g., `yourtown.gov`) and generate password reset links for staff who forget their passwords.
+This is optional — you can use OpenBook purely as a public-facing portal without the capital request feature.
 
 ---
 
-## 8. Review Capital Requests
+## What Data Does OpenBook Use?
 
-The **Requests** tab shows requests submitted by department staff. Click a row to see details and add admin notes. Mark each request as **Approved**, **Denied**, or **Under Review**.
+OpenBook works with the spreadsheet files you already have. If your town uses UMAS, a financial system, or any accounting software that can export to Excel or CSV (comma-separated values), those files work directly with OpenBook.
+
+The four types of data OpenBook can display:
+1. **Expenses** — how the town spends money, by department and function area
+2. **Revenues** — where the town's money comes from
+3. **Capital Projects** — large one-time expenditures, their purpose, and funding sources
+4. **Reserves** — stabilization funds, free cash, and other balances, shown as a trend over time
 
 ---
 
-## Transferring Admin Access
+## Who Controls the Data?
 
-If you're leaving and someone new is taking over, go to the **Transfer** tab. Enter the new admin's name, email, and a password. Your account is replaced with theirs. Share the credentials before confirming — this can't be undone.
+Your town controls everything. OpenBook is self-hosted, meaning all data — the budget numbers, any uploaded documents, resident questions — lives on a server your town operates or controls. There is no third-party company holding your data.
 
 ---
 
-## Annual Update
+## What Happens to Resident Questions?
 
-Each fiscal year:
-1. Export new budget data from your financial system
-2. Delete or keep previous uploads in the **Data** tab
-3. Upload new files
-4. Preview the portal
-5. Review tooltips for any category changes
+Residents' questions go straight to the email address you set in the admin settings — typically your finance office — and arrive like any other email. Nothing sits in a queue waiting to be noticed.
 
-The portal updates immediately when data is saved.
+Your finance staff can also publish answers to common questions on the portal's FAQ page, which cuts down on the same question arriving repeatedly.
+
+---
+
+## What Is the URL for the Portal?
+
+Your portal's web address is flexible. Common options for Massachusetts municipalities:
+
+- A subdomain of your existing site: `budget.yourtown.gov`
+- A path on your existing site: not possible without IT vendor involvement (see IT guide)
+- A new standalone domain: `yourtownbudget.gov` or `yourtown-openbook.org`
+
+Your IT contact will set this up. The portal is publicly accessible to anyone — no login required for residents.
+
+---
+
+## How Long Does Setup Take?
+
+- **IT setup:** A few hours, done once
+- **First data upload:** 15–30 minutes
+- **Adding tooltips and documents:** 30–60 minutes, optional
+
+After that, the annual update — uploading the new budget each year — takes about twenty minutes.
+
+---
+
+## How Do I Get Started?
+
+Share this wiki with your IT contact and your finance office staff. Ask your IT contact to read the **IT Department Guide** and begin setup. Once they hand you a login, your finance office staff can follow the **Finance Staff Guide** to set up the portal and upload data.
+
+If you have questions about the software itself, the project is maintained at [github.com/Allen-Lab-for-Democracy-Renovation/Open-Book](https://github.com/Allen-Lab-for-Democracy-Renovation/Open-Book).
